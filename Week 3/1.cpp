@@ -12,15 +12,13 @@ bool isEmpty(){
     }
 }
 bool isFull(){
-    if(n==size-1){
+    if(n==size){
         return true;
     }
-    else{
         return false;
-    }
 }
 void push(){
-    if(isFull){
+    if(isFull()){
         cout<<"Stack is full"<<endl;
     }
     else{
@@ -30,14 +28,17 @@ void push(){
         int val;
         cout<<"Enter the value you want to push: ";
         cin>>val;
-        stack[n]==val;
-        n++;
+        stack[n]=val;
+        if(n<size){
+            n++;
+        }
+        
 
     }
     
 }
 void pop(){
-    if(isEmpty){
+    if(isEmpty()){
         cout<<"Stack is Empty"<<endl;
     }
     else{
@@ -51,13 +52,12 @@ void pop(){
 void display(){
     cout<<"Elements of the stack are: "<<endl;
     int temp=n;
-    for(int i=temp;i>0;i--){
+    for(int i=temp-1;i>=0;i--){
         cout<<stack[i]<<endl;
     }
 }
 void peek(){
-    cout<<"Peek element is: "<<stack[n];
-    
+    cout<<"Peek element is: "<<stack[n-1];
 }
 int main(){
     cout<<"Enter the size of the stack: ";
@@ -83,10 +83,20 @@ int main(){
                 pop();
                 break;
             case 3:
-                isEmpty();
+                if(isEmpty()){
+                    cout<<"Stack is already Empty"<<endl;
+                }
+                else{
+                    cout<<"Stack is not Empty"<<endl;
+                }
                 break;
             case 4:
-                isFull();
+                if(isFull()){
+                    cout<<"Stack is already Full"<<endl;
+                }
+                else{
+                    cout<<"Stack is not Full"<<endl;
+                }
                 break;
             case 5:
                 display();
@@ -100,8 +110,5 @@ int main(){
                 cout<<"Enter a valid number"<<endl;
         }
     }
-    
-
-
-
+    return 0;
 }

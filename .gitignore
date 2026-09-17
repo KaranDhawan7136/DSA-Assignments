@@ -32,6 +32,7 @@
 # ==========================================
 # Build Directories (CMake, Meson, Make)
 # ==========================================
+/Practice/
 build/
 Build/
 out/

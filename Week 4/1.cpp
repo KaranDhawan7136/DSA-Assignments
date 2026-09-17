@@ -9,26 +9,28 @@ void enqueue(){
         cout<<"Queue Overflow"<<endl;
         return;
     }
-    else{
-        if(rear==-1){
-            front=rear=0;
-        }
-        int temp;
-        cout<<"Enter the element you want to insert: ";
-        cin>>temp;
-        queue[rear]=temp;
-        rear++;
+
+    if(rear==-1){
+        front=rear=0;
     }
+
+    int temp;
+    cout<<"Enter the element you want to insert: ";
+    cin>>temp;
+
+    queue[rear]=temp;
+    rear++;
+    
 }
 void dequeue(){
     if(front==-1 || front==rear){
         cout<<"Queue Underflow"<<endl;
         return;
     }
-    else{
-        cout<<queue[front]<<endl;
-        front++;
-    }
+    
+    cout<<"Deleted Element: "<<queue[front]<<endl;
+    front++;
+    
 }
 void isEmpty(){
     if(front==-1 || front==rear){
@@ -47,12 +49,22 @@ void isFull(){
     }
 }
 void display(){
+    if(front==-1 || front==rear){
+        cout<<"Queue is Empty"<<endl;
+        return;
+    }
+
     cout<<"Elements in the queue are: ";
-    for(int i=front;i<size;i++){
+    for(int i=front;i<rear;i++){
         cout<<queue[i]<<endl;
     }
 }
 void peek(){
+    if(front==-1 || front==rear){
+        cout<<"Queue is Empty"<<endl;
+        return;
+    }
+
     cout<<"Peek element is "<<queue[front]<<endl;
 }
 int main(){
@@ -99,5 +111,3 @@ int main(){
     }
     
 }
-// rear+1%size==front
-// rear=rear+1%size

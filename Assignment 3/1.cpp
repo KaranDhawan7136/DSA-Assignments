@@ -33,7 +33,7 @@ void pop(){
 void display(){
     cout<<"Elements of the stack are: "<<endl;
     int temp=n;
-    for(int i=temp-1;i>=0;i--){
+    for(int i=temp;i>=0;i--){
         cout<<stack[i]<<endl;
     }
 }

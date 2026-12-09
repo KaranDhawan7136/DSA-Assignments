@@ -33,6 +33,7 @@
 # Build Directories (CMake, Meson, Make)
 # ==========================================
 /Practice/
+/EST Practice/
 build/
 Build/
 out/

@@ -4,38 +4,22 @@ int* stack;
 int size;
 int n=-1;
 bool isEmpty(){
-    if(n==-1){
-        return true;
-    }
-    else{
-        return false;
-    }
+    return n==-1;
 }
 bool isFull(){
-    if(n==size){
-        return true;
-    }
-        return false;
+    return n==size-1;
 }
 void push(){
     if(isFull()){
         cout<<"Stack is full"<<endl;
     }
     else{
-        if(n==-1){
-            n=0;
-        }
         int val;
         cout<<"Enter the value you want to push: ";
         cin>>val;
+        n++;
         stack[n]=val;
-        if(n<size){
-            n++;
-        }
-        
-
     }
-    
 }
 void pop(){
     if(isEmpty()){
@@ -43,9 +27,6 @@ void pop(){
     }
     else{
         n--;
-        if(n==0){
-            n=-1;
-        }
     }
 }
 
@@ -57,7 +38,7 @@ void display(){
     }
 }
 void peek(){
-    cout<<"Peek element is: "<<stack[n-1];
+    cout<<"Peek element is: "<<stack[n]<<endl;
 }
 int main(){
     cout<<"Enter the size of the stack: ";
